@@ -1,0 +1,19 @@
+# --- Local Data  ---
+key.hash
+passwords.csv
+secrets.config
+notes.md
+
+# --- .NET / Visual Studio ---
+[Bb]in/
+[Oo]bj/
+out/
+.vs/
+.vscode/
+*.user
+*.userosscache
+*.sln.docstates
+
+# --- Operating System ---
+.DS_Store
+Thumbs.db
