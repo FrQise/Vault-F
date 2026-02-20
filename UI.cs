@@ -2,6 +2,7 @@ public static class UI
 {
     public static void drawHeader()
     {
+        Console.Clear();
         Console.CursorVisible = false;
         Console.ForegroundColor = ConsoleColor.Cyan;
 
