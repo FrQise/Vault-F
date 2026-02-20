@@ -2,7 +2,7 @@ public static class UI
 {
     public static void drawHeader()
     {
-        Console.Clear();
+        Console.CursorVisible = false;
         Console.ForegroundColor = ConsoleColor.Cyan;
 
         Console.WriteLine(@"
@@ -25,7 +25,7 @@ public static class UI
         drawHeader();
         int width = 74; // Width of the ascii art
         string line1 = "FRQISE'S SECURE PASSWORD MANAGER";
-        string line2 = "Version alpha 0.1\n";
+        string line2 = "Version alpha 0.2\n";
         Console.ForegroundColor = ConsoleColor.Cyan;
 
         Console.WriteLine(line1.PadLeft((width + line1.Length) / 2).PadRight(width));

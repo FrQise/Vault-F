@@ -8,8 +8,11 @@ public static class MenuSystem
         
         if (!excludeReturn) optionsList.Add("Return");
 
+        Console.Clear();
+
         do
         {
+            Console.SetCursorPosition(0, 0);
             UI.drawHeader();
             Console.WriteLine($"{msg}\n");
             for (int i = 0; i < optionsList.Count; i++)

@@ -16,7 +16,7 @@ void main()
             case 1: CRUD.runRead(masterKey); break;
             case 2: CRUD.runUpdate(masterKey); break;
             case 3: CRUD.runDelete(masterKey); break;
-            case 4: running = false; break;
+            case 4: running = false; Console.CursorVisible = true; break;
         }
     }
 }
