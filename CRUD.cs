@@ -5,7 +5,7 @@ public static class CRUD
     public static void runCreate(string MasterKey)
     {
         UI.drawHeader();
-        Console.Write("Enter Website: ");
+        Console.Write("Enter website name: ");
         string site = Console.ReadLine() ?? "";
         Console.Write("Enter Username: ");
         string user = Console.ReadLine() ?? "";
@@ -32,16 +32,16 @@ public static class CRUD
 
     public static void runRead(string MasterKey)
     {
+        UI.drawHeader();
         List<string> lines = PasswordHandler.getAllLines();
         if (lines.Count <= 1)
         {
-            UI.drawHeader();
             Console.WriteLine("No passwords found.");
             MenuSystem.Pause();
             return;
         }
 
-        Console.WriteLine("Enter a website to search for: ");
+        Console.WriteLine("Enter a website name to search for: ");
         string query = Console.ReadLine() ?? "";
 
         List<string> matches = MenuSystem.getMatches(lines, query);
@@ -60,8 +60,9 @@ public static class CRUD
 
     public static void runUpdate(string MasterKey)
     {
+        UI.drawHeader();
         List<string> lines = PasswordHandler.getAllLines();
-        Console.Write("Search for a wbsite to update: ");
+        Console.Write("Search for a website name to update: ");
         string query = Console.ReadLine() ?? "";
 
         List<string> matches = MenuSystem.getMatches(lines, query);
@@ -102,8 +103,9 @@ public static class CRUD
 
     public static void runDelete(string MasterKey)
     {
+        UI.drawHeader();
         List<string> lines = PasswordHandler.getAllLines();
-        Console.Write("Search for a wbsite to delete: ");
+        Console.Write("Search for a website name to delete: ");
         string query = Console.ReadLine() ?? "";
 
         List<string> matches = MenuSystem.getMatches(lines, query);

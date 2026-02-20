@@ -8,13 +8,14 @@ public static class MenuSystem
         
         if (!excludeReturn) optionsList.Add("Return");
 
-        Console.Clear();
+        UI.drawHeader();
+        Console.WriteLine($"{msg}\n");
+        int menuStartLine = Console.CursorTop;  
 
         do
         {
-            Console.SetCursorPosition(0, 0);
-            UI.drawHeader();
-            Console.WriteLine($"{msg}\n");
+            Console.SetCursorPosition(0, menuStartLine);
+
             for (int i = 0; i < optionsList.Count; i++)
             {
                 if (i == selectedIndex)

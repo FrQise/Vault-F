@@ -2,8 +2,8 @@ public static class UI
 {
     public static void drawHeader()
     {
-        Console.Clear();
         Console.CursorVisible = false;
+        Console.Clear();
         Console.ForegroundColor = ConsoleColor.Cyan;
 
         Console.WriteLine(@"
