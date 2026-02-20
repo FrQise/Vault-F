@@ -5,7 +5,11 @@ public static class CRUD
     public static void runCreate(string MasterKey)
     {
         UI.drawHeader();
-        Console.Write("Enter website name: ");
+        int choice = MenuSystem.drawMenu("You are about to create a new password entry. Do you want to continue?", new string[] { "Yes", "No" }, excludeReturn: true);
+        if (choice == 1) return;
+
+        UI.drawHeader();
+        Console.Write("\nEnter website name: ");
         string site = Console.ReadLine() ?? "";
         Console.Write("Enter Username: ");
         string user = Console.ReadLine() ?? "";
@@ -34,13 +38,10 @@ public static class CRUD
     {
         UI.drawHeader();
         List<string> lines = PasswordHandler.getAllLines();
-        if (lines.Count <= 1)
-        {
-            Console.WriteLine("No passwords found.");
-            MenuSystem.Pause();
-            return;
-        }
 
+        if (!MenuSystem.hasPassword(lines)) return;
+
+        Console.CursorVisible = true;
         Console.WriteLine("Enter a website name to search for: ");
         string query = Console.ReadLine() ?? "";
 
@@ -61,7 +62,12 @@ public static class CRUD
     public static void runUpdate(string MasterKey)
     {
         UI.drawHeader();
+        Console.CursorVisible = true;
         List<string> lines = PasswordHandler.getAllLines();
+
+        if (!MenuSystem.hasPassword(lines)) return;
+
+
         Console.Write("Search for a website name to update: ");
         string query = Console.ReadLine() ?? "";
 
@@ -74,7 +80,7 @@ public static class CRUD
             int lineIndex = lines.IndexOf(originalLine);
 
             string[] data = originalLine.Split(',');
-            Console.WriteLine($"\nUpdating {data[0]} {data[1]}");
+            Console.WriteLine($"\nUpdating {data[0]}, username: {data[1]}");
             Console.Write("Enter new password (or press CTRL + G to generate a secure one): ");
             string pass;
             ConsoleKeyInfo firstKey = Console.ReadKey(true);
@@ -104,7 +110,11 @@ public static class CRUD
     public static void runDelete(string MasterKey)
     {
         UI.drawHeader();
+        Console.CursorVisible = true;
         List<string> lines = PasswordHandler.getAllLines();
+
+        if (!MenuSystem.hasPassword(lines)) return;
+
         Console.Write("Search for a website name to delete: ");
         string query = Console.ReadLine() ?? "";
 
@@ -116,9 +126,9 @@ public static class CRUD
             string lineToDelete = matches[choice];
             UI.drawHeader();
             Console.WriteLine("--- DELETE CONFIRMATION ---");
-            Console.WriteLine($"Are you sure you want to delete {matches[choice].Split(',')[0]} {matches[choice].Split(',')[1]}? (y/n)");
-            string input = Console.ReadLine() ?? "";
-            if (input.ToLower() == "y")
+
+            choice = MenuSystem.drawMenu($"Are you sure you want to delete the entry for the website {matches[choice].Split(',')[0]}?", new string[] { "Yes", "No" }, excludeReturn: true);
+            if (choice == 0)
             {
                 lines.Remove(lineToDelete);
                 PasswordHandler.saveAllLines(lines);

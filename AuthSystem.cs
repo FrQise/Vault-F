@@ -16,7 +16,6 @@ public static class AuthSystem
 
     private static string setupMasterPassword(string path)
     {
-        UI.drawHeader();
         Console.WriteLine("Welcome! No Master Password found.");
         Console.Write("Set your Master Password: ");
 
@@ -40,7 +39,6 @@ public static class AuthSystem
         int maxTries = 3;
         for (int tries = 1; tries <= maxTries; tries++)
         {
-            UI.drawHeader();
             Console.Write("Enter your Master Password: ");
             string input = MenuSystem.getMaskedInput();
 
@@ -52,7 +50,7 @@ public static class AuthSystem
 
             int remaining = maxTries - tries;
             if (remaining > 0)
-                Console.WriteLine($"Incorrect. {remaining} attempts left.");
+                Console.WriteLine($"\nIncorrect. {remaining} attempts left.\n");
         }
 
         Console.WriteLine("Too many incorrect attempts.");

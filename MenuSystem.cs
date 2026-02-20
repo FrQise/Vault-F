@@ -5,12 +5,12 @@ public static class MenuSystem
         int selectedIndex = 0;
         ConsoleKey key;
         List<string> optionsList = options.ToList();
-        
+
         if (!excludeReturn) optionsList.Add("Return");
 
         UI.drawHeader();
         Console.WriteLine($"{msg}\n");
-        int menuStartLine = Console.CursorTop;  
+        int menuStartLine = Console.CursorTop;
 
         do
         {
@@ -51,7 +51,7 @@ public static class MenuSystem
         Console.ReadKey(true);
     }
 
-    public static List<string> getMatches (List<string> allLines, string query)
+    public static List<string> getMatches(List<string> allLines, string query)
     {
         return allLines.Skip(1) //Skip the CSV header
             .Where(line => line.Split(',')[0].Contains(query, StringComparison.OrdinalIgnoreCase)).ToList();
@@ -59,11 +59,11 @@ public static class MenuSystem
 
     public static int selectFromMatches(List<string> matches, string query)
     {
-    if (!matches.Any()) return -2;
+        if (!matches.Any()) return -2;
 
-    string[] menuOptions = matches
-        .Select(m => $"{m.Split(',')[0]} ({m.Split(',')[1]})").ToArray();
-    return MenuSystem.drawMenu($"Found {matches.Count} matches for '{query}':", menuOptions);
+        string[] menuOptions = matches
+            .Select(m => $"{m.Split(',')[0]} ({m.Split(',')[1]})").ToArray();
+        return MenuSystem.drawMenu($"Found {matches.Count} matches for '{query}':", menuOptions);
     }
 
     public static string getMaskedInput(ConsoleKeyInfo? initialKey = null)
@@ -100,5 +100,16 @@ public static class MenuSystem
                 Console.Write("*");
             }
         }
+    }
+
+        public static bool hasPassword(List<string> lines)
+    {
+        if (lines.Count <= 1)
+        {
+            Console.WriteLine("No passwords found.");
+            MenuSystem.Pause();
+            return false;
+        }
+        return true;
     }
 }
